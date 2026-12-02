@@ -290,10 +290,10 @@ def build_pdf():
     pdf.log_block("4.3 Capstone Challenge: Idempotent & Reproducible Payroll (demo.bat)", read_text("evidence/check-capstone.log", 35, skip_json_http=True))
 
     pdf.add_page()
-    explain_excerpt = read_text("docs/explain-evidence.md", 16)
+    explain_excerpt = read_text("docs/explain-evidence.md", 12)
     pdf.log_block("4.4 Incident Simulation (A15) & Real EXPLAIN Index Evidence (incident.bat)", read_text("evidence/check-incident.log", 12, skip_json_http=True) + "\n\n" + explain_excerpt)
     pdf.log_block("4.5 Live Browser Accessibility (axe-core) & Post-Logout Role Isolation", read_text("evidence/playwright-e2e.log", 20))
-    pdf.log_block("4.6 Live Service /health, /ready, and Prometheus /metrics Snapshot", read_text("evidence/health-metrics.log", 18))
+    pdf.log_block("4.6 Live Service /health, /ready, and Prometheus /metrics Snapshot", read_text("evidence/health-metrics.log", 13))
     pdf.log_block("4.7 Encrypted AES-256 Backup & Restore Verification (backup.bat + restore.bat)", read_text("evidence/check-backup.log", 10))
 
     # === SECTION 5: LIVE APPLICATION UI SCREENSHOTS ===
