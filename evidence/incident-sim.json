@@ -1,0 +1,32 @@
+[
+  {
+    "id": "INC-1",
+    "title": "Incorrect pay totals (half-cent per-line rounding & unpaid leave proration)",
+    "status": "RESOLVED",
+    "evidence": "total_allowances=200.02, unpaid_ded=33.34"
+  },
+  {
+    "id": "INC-3",
+    "title": "Attendance overnight attribution & duplicate punch retry",
+    "status": "RESOLVED",
+    "evidence": "overnight_work_date=2026-12-01, retry_replay=true"
+  },
+  {
+    "id": "INC-2",
+    "title": "Duplicate payroll trigger under concurrent requests",
+    "status": "RESOLVED",
+    "evidence": "concurrent_requests=3, distinct_runs=1"
+  },
+  {
+    "id": "INC-4",
+    "title": "Unauthorized salary access & serializer field leak guard",
+    "status": "RESOLVED",
+    "evidence": "salary_endpoint_status=403, directory_salary_leak=false"
+  },
+  {
+    "id": "INC-5",
+    "title": "Failed scheduled job, double-fire deduplication & dead-letter replay",
+    "status": "RESOLVED",
+    "evidence": "first=SUCCEEDED, double_fire=SKIPPED_DUPLICATE, dlq_replayed=true"
+  }
+]

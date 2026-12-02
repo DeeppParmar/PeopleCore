@@ -1,0 +1,180 @@
+openapi: 3.1.0
+info:
+  title: PeopleCore HRMS API
+  version: 1.0.0
+  description: Employee lifecycle, attendance, leave, payroll, payslips, performance, documents, and workforce analytics (synthetic sandbox).
+servers:
+  - url: http://localhost:4000/api/v1
+    description: Local API server
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, requestId]
+          properties:
+            code: { type: string, example: VALIDATION_ERROR }
+            message: { type: string, example: "reason: String must contain at least 3 character(s)" }
+            requestId: { type: string, format: uuid }
+    PaginationMeta:
+      type: object
+      properties:
+        nextCursor: { type: string, nullable: true }
+security:
+  - bearerAuth: []
+paths:
+  /auth/login:
+    post:
+      summary: Authenticate user and issue JWT + rotating refresh token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email, example: employee@peoplecore.local }
+                password: { type: string, example: PeopleCore!2026 }
+      responses:
+        '200': { description: Access and refresh tokens issued }
+        '401':
+          description: Invalid credentials
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
+  /employees:
+    get:
+      summary: Search and paginate employee directory (role-masked DTO)
+      parameters:
+        - { name: q, in: query, schema: { type: string } }
+        - { name: status, in: query, schema: { type: string, enum: [ONBOARDING, ACTIVE, ON_NOTICE, TERMINATED] } }
+        - { name: limit, in: query, schema: { type: integer, default: 25 } }
+        - { name: cursor, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Paginated directory items }
+    post:
+      summary: Create employee in ONBOARDING status (hr_officer)
+      responses:
+        '201': { description: Employee created }
+        '403': { description: Forbidden for non-HR roles }
+  /employees/{id}/transition:
+    post:
+      summary: Transition employee lifecycle status (ONBOARDING -> ACTIVE -> ON_NOTICE -> TERMINATED)
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      responses:
+        '200': { description: Transitioned }
+        '400': { description: Activation prerequisites missing }
+  /attendance/punch:
+    post:
+      summary: Server-timed IN/OUT attendance punch (idempotent via client_event_id)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [event_type, client_event_id]
+              properties:
+                event_type: { type: string, enum: [IN, OUT] }
+                client_event_id: { type: string, example: punch-001 }
+      responses:
+        '201': { description: Punch recorded at server UTC timestamp }
+        '409': { description: Alternating punch violation or PERIOD_LOCKED }
+  /leave/preview:
+    get:
+      summary: Preview server-computed working days and remaining balance
+      parameters:
+        - { name: leave_type_id, in: query, required: true, schema: { type: string, format: uuid } }
+        - { name: start_date, in: query, required: true, schema: { type: string, format: date } }
+        - { name: end_date, in: query, required: true, schema: { type: string, format: date } }
+      responses:
+        '200': { description: Working day preview }
+  /leave/requests:
+    post:
+      summary: Submit leave request with transactional balance hold and overlap exclusion
+      parameters: [{ name: Idempotency-Key, in: header, schema: { type: string } }]
+      responses:
+        '201': { description: Leave request created }
+        '409': { description: OVERLAP_CONFLICT or INSUFFICIENT_LEAVE_BALANCE }
+  /payroll/periods/{id}/lock:
+    post:
+      summary: Lock payroll period and attendance days
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      responses:
+        '200': { description: Period locked }
+  /payroll/runs:
+    post:
+      summary: Idempotently create or return active payroll run for locked period
+      parameters: [{ name: Idempotency-Key, in: header, schema: { type: string } }]
+      responses:
+        '201': { description: DRAFT run created }
+        '200': { description: Existing active run returned }
+  /payroll/runs/{id}/calculate:
+    post:
+      summary: Execute two-transaction payroll calculation via stateless py/payroll
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      responses:
+        '200': { description: Run calculated }
+        '409': { description: Run already APPROVED or FINALIZED }
+  /payroll/runs/{id}/approve:
+    post:
+      summary: Maker-checker approval by a different payroll_specialist
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      responses:
+        '200': { description: Approved }
+        '403': { description: MAKER_CHECKER_VIOLATION }
+  /payroll/runs/{id}/finalize:
+    post:
+      summary: Finalize run and issue immutable synthetic payslips
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: Idempotency-Key, in: header, schema: { type: string } }
+      responses:
+        '200': { description: Finalized }
+  /payroll/runs/{id}/verify:
+    get:
+      summary: Recompute payroll from stored snapshot_json and compare calc_hash
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      responses:
+        '200': { description: Verification report }
+  /payslips/{id}:
+    get:
+      summary: View immutable synthetic payslip (access audited)
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      responses:
+        '200': { description: Payslip JSON snapshot }
+        '404': { description: Not found or unauthorized employee }
+  /performance/reviews:
+    get:
+      summary: List scoped performance reviews (manager rating masked until FINALIZED)
+      responses:
+        '200': { description: Scoped reviews }
+  /documents:
+    post:
+      summary: Upload synthetic PDF/PNG/JPG (<= 5 MB, magic-byte checked)
+      responses:
+        '201': { description: Stored in private bucket with sha256 }
+        '400': { description: INVALID_FILE_TYPE }
+  /exports/bank/{runId}:
+    post:
+      summary: Generate idempotent MOCKBANK v1 CSV export batch
+      parameters:
+        - { name: runId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: Idempotency-Key, in: header, schema: { type: string } }
+      responses:
+        '201': { description: MOCKBANK v1 batch created }
+  /analytics/overview:
+    get:
+      summary: Compute anonymized workforce analytics via stateless py/analytics
+      responses:
+        '200': { description: Headcount, attendance, leave utilization, and attrition metrics with formulas }

@@ -1,0 +1,14 @@
+{
+  "verified": true,
+  "restoredEmployees": 60,
+  "restoredPayslips": 170,
+  "liveChecksum": {
+    "runs": 3,
+    "net_sum": "1166226.00"
+  },
+  "restoredChecksum": {
+    "runs": 3,
+    "net_sum": "1166226.00"
+  },
+  "verifiedAt": "2026-12-02T13:49:26.537Z"
+}

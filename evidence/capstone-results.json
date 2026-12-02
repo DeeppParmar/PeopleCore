@@ -1,0 +1,42 @@
+[
+  {
+    "name": "10 parallel run-creates -> 1 run",
+    "status": "PASS",
+    "detail": "uniqueRunIds=1"
+  },
+  {
+    "name": "Calculate x5 -> identical calc_hash",
+    "status": "PASS",
+    "detail": "hash=70c978293d91"
+  },
+  {
+    "name": "Recalculate after APPROVED -> 409",
+    "status": "PASS",
+    "detail": "status=409"
+  },
+  {
+    "name": "Finalize x5 -> 1 payslip per employee",
+    "status": "PASS",
+    "detail": "payslips=57/57"
+  },
+  {
+    "name": "Export x5 -> 1 bank batch & 1 payment/emp",
+    "status": "PASS",
+    "detail": "batches=1, payments=57"
+  },
+  {
+    "name": "/verify matches stored calc_hash",
+    "status": "PASS",
+    "detail": "verified=true"
+  },
+  {
+    "name": "Rebuild from snapshot matches totals",
+    "status": "PASS",
+    "detail": "orig=390223.00, rebuilt=390223.00"
+  },
+  {
+    "name": "Adjustment appears in next run only",
+    "status": "PASS",
+    "detail": "jan_emp_gross=8180.00"
+  }
+]

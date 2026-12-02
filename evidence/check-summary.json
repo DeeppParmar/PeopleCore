@@ -1,0 +1,57 @@
+[
+  {
+    "name": ".env & secrets untracked + clean",
+    "status": "PASS",
+    "detail": "clean"
+  },
+  {
+    "name": "Migration checksums verified",
+    "status": "PASS",
+    "detail": "Migration lint OK (5 forward-only migrations verified)."
+  },
+  {
+    "name": "Required deliverable files exist",
+    "status": "PASS",
+    "detail": "31 files"
+  },
+  {
+    "name": "Prod compose publishes no DB/Redis/MinIO",
+    "status": "PASS",
+    "detail": "internal only"
+  },
+  {
+    "name": "All routes declared in ROUTE_REGISTRY",
+    "status": "PASS",
+    "detail": "79 routes registered"
+  },
+  {
+    "name": "All automated test suites green",
+    "status": "PASS",
+    "detail": "py + api + web passed"
+  },
+  {
+    "name": "Capstone idempotent payroll PASS",
+    "status": "PASS",
+    "detail": "8/8 checks PASS"
+  },
+  {
+    "name": "Incident simulation (A15) PASS",
+    "status": "PASS",
+    "detail": "5/5 scenarios RESOLVED"
+  },
+  {
+    "name": "Encrypted backup & restore verify PASS",
+    "status": "PASS",
+    "detail": "checksums verified"
+  },
+  {
+    "name": "/health + /ready endpoints OK",
+    "status": "PASS",
+    "detail": "200 OK"
+  },
+  {
+    "name": "PROGRESS.md fully ticked",
+    "status": "PASS",
+    "detail": "all boxes ticked"
+  }
+]

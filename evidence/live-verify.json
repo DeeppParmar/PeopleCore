@@ -1,0 +1,32 @@
+[
+  {
+    "name": "All 4 live services healthy",
+    "status": "PASS",
+    "detail": "8001, 8002, 4000, 3000"
+  },
+  {
+    "name": "All 11 Next.js routes serve 200 OK",
+    "status": "PASS",
+    "detail": "11 routes"
+  },
+  {
+    "name": "OpenAPI /docs and Prometheus /metrics live",
+    "status": "PASS",
+    "detail": "docs=200, metrics=200"
+  },
+  {
+    "name": "Live FastAPI analytics via API",
+    "status": "PASS",
+    "detail": "headcount=57"
+  },
+  {
+    "name": "Employee own payslips loaded",
+    "status": "PASS",
+    "detail": "count=3"
+  },
+  {
+    "name": "Live least-privilege enforcement",
+    "status": "PASS",
+    "detail": "hr->payroll=403, admin->salary=403, admin->otherPayslip=404, payroll->otherDoc=404, payroll->cycle=403"
+  }
+]

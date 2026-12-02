@@ -1,0 +1,2104 @@
+{
+  "info": {
+    "name": "PeopleCore HRMS API v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Generated automatically from PeopleCore route registry."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "auth.login (POST /api/v1/auth/login)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "login"
+          ]
+        },
+        "description": "Authenticate with email and password"
+      }
+    },
+    {
+      "name": "auth.refresh (POST /api/v1/auth/refresh)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/auth/refresh",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "refresh"
+          ]
+        },
+        "description": "Rotate refresh token"
+      }
+    },
+    {
+      "name": "auth.logout (POST /api/v1/auth/logout)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/auth/logout",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "logout"
+          ]
+        },
+        "description": "Revoke current refresh token family"
+      }
+    },
+    {
+      "name": "me.get (GET /api/v1/me)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/me",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "me"
+          ]
+        },
+        "description": "Get current user profile, roles, and allowed UI permissions"
+      }
+    },
+    {
+      "name": "me.update_private (PATCH /api/v1/me/private)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/me/private",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "me",
+            "private"
+          ]
+        },
+        "description": "Update own personal contact details"
+      }
+    },
+    {
+      "name": "employees.list (GET /api/v1/employees)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/employees",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "employees"
+          ]
+        },
+        "description": "List employee directory (DTO masked by role)"
+      }
+    },
+    {
+      "name": "employees.get (GET /api/v1/employees/:id)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/employees/:id",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "employees",
+            ":id"
+          ]
+        },
+        "description": "Get employee details (resource scoped + DTO masked)"
+      }
+    },
+    {
+      "name": "employees.create (POST /api/v1/employees)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/employees",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "employees"
+          ]
+        },
+        "description": "Create new employee in ONBOARDING status"
+      }
+    },
+    {
+      "name": "employees.update (PATCH /api/v1/employees/:id)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/employees/:id",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "employees",
+            ":id"
+          ]
+        },
+        "description": "Update employee master record or manager"
+      }
+    },
+    {
+      "name": "employees.transition (POST /api/v1/employees/:id/transition)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/employees/:id/transition",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "employees",
+            ":id",
+            "transition"
+          ]
+        },
+        "description": "Transition employee lifecycle status"
+      }
+    },
+    {
+      "name": "employees.onboarding.list (GET /api/v1/employees/:id/onboarding)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/employees/:id/onboarding",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "employees",
+            ":id",
+            "onboarding"
+          ]
+        },
+        "description": "List onboarding/exit tasks"
+      }
+    },
+    {
+      "name": "employees.onboarding.complete (POST /api/v1/employees/:id/onboarding/:taskId/complete)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/employees/:id/onboarding/:taskId/complete",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "employees",
+            ":id",
+            "onboarding",
+            ":taskId",
+            "complete"
+          ]
+        },
+        "description": "Complete an onboarding or exit task"
+      }
+    },
+    {
+      "name": "departments.list (GET /api/v1/departments)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/departments",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "departments"
+          ]
+        },
+        "description": "List departments"
+      }
+    },
+    {
+      "name": "departments.create (POST /api/v1/departments)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/departments",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "departments"
+          ]
+        },
+        "description": "Create department"
+      }
+    },
+    {
+      "name": "departments.update (PATCH /api/v1/departments/:id)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/departments/:id",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "departments",
+            ":id"
+          ]
+        },
+        "description": "Update department parent/name"
+      }
+    },
+    {
+      "name": "locations.list (GET /api/v1/locations)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/locations",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "locations"
+          ]
+        },
+        "description": "List office locations"
+      }
+    },
+    {
+      "name": "locations.create (POST /api/v1/locations)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/locations",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "locations"
+          ]
+        },
+        "description": "Create office location"
+      }
+    },
+    {
+      "name": "shifts.list (GET /api/v1/shifts)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/shifts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "shifts"
+          ]
+        },
+        "description": "List shift definitions"
+      }
+    },
+    {
+      "name": "shifts.create (POST /api/v1/shifts)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/shifts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "shifts"
+          ]
+        },
+        "description": "Create shift definition"
+      }
+    },
+    {
+      "name": "shifts.assign (POST /api/v1/shifts/assign)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/shifts/assign",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "shifts",
+            "assign"
+          ]
+        },
+        "description": "Assign effective-dated shift to employee"
+      }
+    },
+    {
+      "name": "holidays.list (GET /api/v1/holidays)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/holidays",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "holidays"
+          ]
+        },
+        "description": "List location holidays"
+      }
+    },
+    {
+      "name": "holidays.create (POST /api/v1/holidays)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/holidays",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "holidays"
+          ]
+        },
+        "description": "Create location holiday"
+      }
+    },
+    {
+      "name": "attendance.punch (POST /api/v1/attendance/punch)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/attendance/punch",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "attendance",
+            "punch"
+          ]
+        },
+        "description": "Server-timed IN/OUT attendance punch"
+      }
+    },
+    {
+      "name": "attendance.days.list (GET /api/v1/attendance/days)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/attendance/days",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "attendance",
+            "days"
+          ]
+        },
+        "description": "List attendance days for self/reports/all"
+      }
+    },
+    {
+      "name": "attendance.today (GET /api/v1/attendance/today)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/attendance/today",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "attendance",
+            "today"
+          ]
+        },
+        "description": "Get today status and team presence"
+      }
+    },
+    {
+      "name": "attendance.corrections.list (GET /api/v1/attendance/corrections)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/attendance/corrections",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "attendance",
+            "corrections"
+          ]
+        },
+        "description": "List attendance correction requests"
+      }
+    },
+    {
+      "name": "attendance.corrections.create (POST /api/v1/attendance/corrections)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/attendance/corrections",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "attendance",
+            "corrections"
+          ]
+        },
+        "description": "Submit attendance correction request"
+      }
+    },
+    {
+      "name": "attendance.corrections.decide (POST /api/v1/attendance/corrections/:id/decide)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/attendance/corrections/:id/decide",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "attendance",
+            "corrections",
+            ":id",
+            "decide"
+          ]
+        },
+        "description": "Approve or reject attendance correction"
+      }
+    },
+    {
+      "name": "leave.types.list (GET /api/v1/leave/types)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/leave/types",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "leave",
+            "types"
+          ]
+        },
+        "description": "List leave types"
+      }
+    },
+    {
+      "name": "leave.balances.list (GET /api/v1/leave/balances)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/leave/balances",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "leave",
+            "balances"
+          ]
+        },
+        "description": "Get leave balances"
+      }
+    },
+    {
+      "name": "leave.preview (GET /api/v1/leave/preview)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/leave/preview",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "leave",
+            "preview"
+          ]
+        },
+        "description": "Preview working days and remaining balance"
+      }
+    },
+    {
+      "name": "leave.requests.list (GET /api/v1/leave/requests)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/leave/requests",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "leave",
+            "requests"
+          ]
+        },
+        "description": "List leave requests"
+      }
+    },
+    {
+      "name": "leave.requests.create (POST /api/v1/leave/requests)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/leave/requests",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "leave",
+            "requests"
+          ]
+        },
+        "description": "Submit leave request with balance hold"
+      }
+    },
+    {
+      "name": "leave.requests.cancel (POST /api/v1/leave/requests/:id/cancel)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/leave/requests/:id/cancel",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "leave",
+            "requests",
+            ":id",
+            "cancel"
+          ]
+        },
+        "description": "Cancel own leave request and release hold"
+      }
+    },
+    {
+      "name": "leave.requests.decide (POST /api/v1/leave/requests/:id/decide)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/leave/requests/:id/decide",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "leave",
+            "requests",
+            ":id",
+            "decide"
+          ]
+        },
+        "description": "Approve or reject leave request step"
+      }
+    },
+    {
+      "name": "salary.components.list (GET /api/v1/salary/components)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/salary/components",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "salary",
+            "components"
+          ]
+        },
+        "description": "List salary components"
+      }
+    },
+    {
+      "name": "salary.components.create (POST /api/v1/salary/components)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/salary/components",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "salary",
+            "components"
+          ]
+        },
+        "description": "Create salary component"
+      }
+    },
+    {
+      "name": "salary.employee.get (GET /api/v1/salary/employees/:employeeId)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/salary/employees/:employeeId",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "salary",
+            "employees",
+            ":employeeId"
+          ]
+        },
+        "description": "View employee salary structure (audited)"
+      }
+    },
+    {
+      "name": "salary.employee.set (POST /api/v1/salary/employees/:employeeId)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/salary/employees/:employeeId",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "salary",
+            "employees",
+            ":employeeId"
+          ]
+        },
+        "description": "Set effective-dated salary structure"
+      }
+    },
+    {
+      "name": "payroll.rulesets.list (GET /api/v1/payroll/rule-sets)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/payroll/rule-sets",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "payroll",
+            "rule-sets"
+          ]
+        },
+        "description": "List payroll rule sets"
+      }
+    },
+    {
+      "name": "payroll.rulesets.create (POST /api/v1/payroll/rule-sets)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/payroll/rule-sets",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "payroll",
+            "rule-sets"
+          ]
+        },
+        "description": "Create versioned payroll rule set"
+      }
+    },
+    {
+      "name": "payroll.periods.list (GET /api/v1/payroll/periods)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/payroll/periods",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "payroll",
+            "periods"
+          ]
+        },
+        "description": "List payroll periods"
+      }
+    },
+    {
+      "name": "payroll.periods.create (POST /api/v1/payroll/periods)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/payroll/periods",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "payroll",
+            "periods"
+          ]
+        },
+        "description": "Create payroll period"
+      }
+    },
+    {
+      "name": "payroll.periods.lock (POST /api/v1/payroll/periods/:id/lock)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/payroll/periods/:id/lock",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "payroll",
+            "periods",
+            ":id",
+            "lock"
+          ]
+        },
+        "description": "Lock payroll period and attendance days"
+      }
+    },
+    {
+      "name": "payroll.runs.list (GET /api/v1/payroll/runs)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/payroll/runs",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "payroll",
+            "runs"
+          ]
+        },
+        "description": "List payroll runs"
+      }
+    },
+    {
+      "name": "payroll.runs.get (GET /api/v1/payroll/runs/:id)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/payroll/runs/:id",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "payroll",
+            "runs",
+            ":id"
+          ]
+        },
+        "description": "Get payroll run summary and entries"
+      }
+    },
+    {
+      "name": "payroll.runs.create (POST /api/v1/payroll/runs)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/payroll/runs",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "payroll",
+            "runs"
+          ]
+        },
+        "description": "Idempotently create DRAFT payroll run for locked period"
+      }
+    },
+    {
+      "name": "payroll.runs.calculate (POST /api/v1/payroll/runs/:id/calculate)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/payroll/runs/:id/calculate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "payroll",
+            "runs",
+            ":id",
+            "calculate"
+          ]
+        },
+        "description": "Run two-tx payroll calculation via Python engine"
+      }
+    },
+    {
+      "name": "payroll.runs.approve (POST /api/v1/payroll/runs/:id/approve)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/payroll/runs/:id/approve",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "payroll",
+            "runs",
+            ":id",
+            "approve"
+          ]
+        },
+        "description": "Maker-checker approve payroll run"
+      }
+    },
+    {
+      "name": "payroll.runs.finalize (POST /api/v1/payroll/runs/:id/finalize)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/payroll/runs/:id/finalize",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "payroll",
+            "runs",
+            ":id",
+            "finalize"
+          ]
+        },
+        "description": "Finalize payroll run and issue immutable payslips"
+      }
+    },
+    {
+      "name": "payroll.runs.cancel (POST /api/v1/payroll/runs/:id/cancel)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/payroll/runs/:id/cancel",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "payroll",
+            "runs",
+            ":id",
+            "cancel"
+          ]
+        },
+        "description": "Cancel non-finalized payroll run"
+      }
+    },
+    {
+      "name": "payroll.runs.verify (GET /api/v1/payroll/runs/:id/verify)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/payroll/runs/:id/verify",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "payroll",
+            "runs",
+            ":id",
+            "verify"
+          ]
+        },
+        "description": "Recompute from stored snapshot and verify calc_hash"
+      }
+    },
+    {
+      "name": "payroll.adjustments.list (GET /api/v1/payroll/adjustments)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/payroll/adjustments",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "payroll",
+            "adjustments"
+          ]
+        },
+        "description": "List payroll adjustments"
+      }
+    },
+    {
+      "name": "payroll.adjustments.create (POST /api/v1/payroll/adjustments)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/payroll/adjustments",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "payroll",
+            "adjustments"
+          ]
+        },
+        "description": "Create signed payroll adjustment for next period"
+      }
+    },
+    {
+      "name": "payslips.list (GET /api/v1/payslips)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/payslips",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "payslips"
+          ]
+        },
+        "description": "List payslips (own or all for payroll_specialist)"
+      }
+    },
+    {
+      "name": "payslips.get (GET /api/v1/payslips/:id)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/payslips/:id",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "payslips",
+            ":id"
+          ]
+        },
+        "description": "View immutable payslip (audited)"
+      }
+    },
+    {
+      "name": "exports.bank.create (POST /api/v1/exports/bank/:runId)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/exports/bank/:runId",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "exports",
+            "bank",
+            ":runId"
+          ]
+        },
+        "description": "Generate idempotent MOCKBANK v1 export batch"
+      }
+    },
+    {
+      "name": "exports.bank.download (GET /api/v1/exports/bank/:runId/download)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/exports/bank/:runId/download",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "exports",
+            "bank",
+            ":runId",
+            "download"
+          ]
+        },
+        "description": "Get 60s presigned download URL for MOCKBANK v1 CSV (audited)"
+      }
+    },
+    {
+      "name": "performance.cycles.list (GET /api/v1/performance/cycles)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/performance/cycles",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "performance",
+            "cycles"
+          ]
+        },
+        "description": "List review cycles"
+      }
+    },
+    {
+      "name": "performance.cycles.create (POST /api/v1/performance/cycles)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/performance/cycles",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "performance",
+            "cycles"
+          ]
+        },
+        "description": "Create review cycle"
+      }
+    },
+    {
+      "name": "performance.cycles.transition (POST /api/v1/performance/cycles/:id/transition)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/performance/cycles/:id/transition",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "performance",
+            "cycles",
+            ":id",
+            "transition"
+          ]
+        },
+        "description": "Transition review cycle status"
+      }
+    },
+    {
+      "name": "performance.reviews.list (GET /api/v1/performance/reviews)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/performance/reviews",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "performance",
+            "reviews"
+          ]
+        },
+        "description": "List reviews scoped by role (audited)"
+      }
+    },
+    {
+      "name": "performance.reviews.self (POST /api/v1/performance/reviews/:id/self)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/performance/reviews/:id/self",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "performance",
+            "reviews",
+            ":id",
+            "self"
+          ]
+        },
+        "description": "Submit self review"
+      }
+    },
+    {
+      "name": "performance.reviews.manager (POST /api/v1/performance/reviews/:id/manager)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/performance/reviews/:id/manager",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "performance",
+            "reviews",
+            ":id",
+            "manager"
+          ]
+        },
+        "description": "Submit manager review"
+      }
+    },
+    {
+      "name": "performance.reviews.finalize (POST /api/v1/performance/reviews/:id/finalize)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/performance/reviews/:id/finalize",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "performance",
+            "reviews",
+            ":id",
+            "finalize"
+          ]
+        },
+        "description": "Finalize review and reveal manager rating"
+      }
+    },
+    {
+      "name": "documents.list (GET /api/v1/documents)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/documents",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "documents"
+          ]
+        },
+        "description": "List document metadata"
+      }
+    },
+    {
+      "name": "documents.upload (POST /api/v1/documents)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/documents",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "documents"
+          ]
+        },
+        "description": "Upload synthetic pdf/png/jpg document <= 5MB"
+      }
+    },
+    {
+      "name": "documents.download_url (GET /api/v1/documents/:id/download-url)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/documents/:id/download-url",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "documents",
+            ":id",
+            "download-url"
+          ]
+        },
+        "description": "Issue 60s presigned URL for document download (audited)"
+      }
+    },
+    {
+      "name": "analytics.overview (GET /api/v1/analytics/overview)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/analytics/overview",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "analytics",
+            "overview"
+          ]
+        },
+        "description": "Compute workforce analytics via stateless Python service"
+      }
+    },
+    {
+      "name": "admin.users.list (GET /api/v1/admin/users)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/admin/users",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "admin",
+            "users"
+          ]
+        },
+        "description": "List users and their roles"
+      }
+    },
+    {
+      "name": "admin.users.roles (PUT /api/v1/admin/users/:id/roles)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/admin/users/:id/roles",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "admin",
+            "users",
+            ":id",
+            "roles"
+          ]
+        },
+        "description": "Replace user roles and revoke active sessions"
+      }
+    },
+    {
+      "name": "admin.config.get (GET /api/v1/admin/config)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/admin/config",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "admin",
+            "config"
+          ]
+        },
+        "description": "Read system configuration"
+      }
+    },
+    {
+      "name": "admin.config.put (PUT /api/v1/admin/config/:key)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/admin/config/:key",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "admin",
+            "config",
+            ":key"
+          ]
+        },
+        "description": "Update system configuration"
+      }
+    },
+    {
+      "name": "audit.logs.list (GET /api/v1/audit/logs)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/audit/logs",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "audit",
+            "logs"
+          ]
+        },
+        "description": "Query immutable audit_log"
+      }
+    },
+    {
+      "name": "audit.access.list (GET /api/v1/audit/access-logs)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/audit/access-logs",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "audit",
+            "access-logs"
+          ]
+        },
+        "description": "Query immutable audit_access_log"
+      }
+    },
+    {
+      "name": "jobs.runs.list (GET /api/v1/jobs/runs)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/jobs/runs",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "jobs",
+            "runs"
+          ]
+        },
+        "description": "List scheduled job execution runs"
+      }
+    },
+    {
+      "name": "jobs.runs.trigger (POST /api/v1/jobs/trigger/:jobName)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/jobs/trigger/:jobName",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "jobs",
+            "trigger",
+            ":jobName"
+          ]
+        },
+        "description": "Manually trigger an idempotent scheduled job"
+      }
+    },
+    {
+      "name": "jobs.outbox.dead_letter (GET /api/v1/jobs/outbox/dead-letter)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/jobs/outbox/dead-letter",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "jobs",
+            "outbox",
+            "dead-letter"
+          ]
+        },
+        "description": "List dead-letter outbox messages"
+      }
+    },
+    {
+      "name": "jobs.outbox.replay (POST /api/v1/jobs/outbox/:id/replay)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/jobs/outbox/:id/replay",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "jobs",
+            "outbox",
+            ":id",
+            "replay"
+          ]
+        },
+        "description": "Replay dead-letter outbox message"
+      }
+    }
+  ]
+}
