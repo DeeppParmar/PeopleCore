@@ -1,0 +1,57 @@
+{
+  "period_code": "2026-11",
+  "period_start": "2026-11-01",
+  "period_end": "2026-11-30",
+  "snapshot_hash": "golden-snap-2026-11",
+  "rule_set": {
+    "version": 1,
+    "working_days_basis": "FIXED_30",
+    "overtime_weekday_mult": "1.50",
+    "overtime_rest_mult": "2.00",
+    "overtime_holiday_mult": "2.50",
+    "max_overtime_hours_month": "40.00",
+    "unpaid_leave_mode": "DAILY_PRORATION",
+    "rounding_mode": "ROUND_HALF_UP",
+    "tax_slabs": [
+      { "min_amount": "0.00", "max_amount": "3000.00", "rate_percent": "0.00" },
+      { "min_amount": "3000.00", "max_amount": "6000.00", "rate_percent": "10.00" },
+      { "min_amount": "6000.00", "max_amount": null, "rate_percent": "20.00" }
+    ],
+    "is_synthetic_label": "Synthetic rules - not real tax law"
+  },
+  "employees": [
+    {
+      "employee_id": "00000000-0000-0000-0000-000000000001",
+      "employee_code": "EMP001",
+      "hire_date": "2025-01-01",
+      "last_working_day": null,
+      "base_salary": "6000.00",
+      "components": [
+        {
+          "code": "HRA",
+          "name": "Housing Allowance",
+          "component_type": "ALLOWANCE",
+          "calc_mode": "PERCENT_OF_BASIC",
+          "amount_or_percent": "20.00",
+          "cap_amount": "2500.00"
+        },
+        {
+          "code": "HEALTH",
+          "name": "Health Plan",
+          "component_type": "DEDUCTION",
+          "calc_mode": "FIXED",
+          "amount_or_percent": "120.00",
+          "cap_amount": null
+        }
+      ],
+      "weekday_ot_minutes": 120,
+      "rest_ot_minutes": 0,
+      "holiday_ot_minutes": 0,
+      "unpaid_leave_days": "1.00",
+      "adjustments": [
+        { "id": "adj-0001", "amount": "150.00", "reason": "On-call stipend" }
+      ],
+      "prev_net_pay": "5500.00"
+    }
+  ]
+}

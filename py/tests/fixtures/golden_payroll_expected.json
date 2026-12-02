@@ -1,0 +1,80 @@
+{
+  "period_code": "2026-11",
+  "snapshot_hash": "golden-snap-2026-11",
+  "calc_hash": "056f7f015923ce7b3ac301203a4029ce812bc515e0e171b9e794d60ae8f7924c",
+  "employee_count": 1,
+  "total_gross": "7425.00",
+  "total_deductions": "865.00",
+  "total_net": "6560.00",
+  "is_synthetic_label": "Synthetic rules - not real tax law",
+  "entries": [
+    {
+      "employee_id": "00000000-0000-0000-0000-000000000001",
+      "employee_code": "EMP001",
+      "basis_days": 30,
+      "active_days": 30,
+      "gross_pay": "7425.00",
+      "total_allowances": "1200.00",
+      "overtime_pay": "75.00",
+      "unpaid_leave_deduction": "200.00",
+      "tax_deduction": "545.00",
+      "other_deductions": "120.00",
+      "net_pay": "6560.00",
+      "prev_net_pay": "5500.00",
+      "variance_pct": "19.27",
+      "variance_flag": true,
+      "calc_hash": "fef788f466e0ab8477a9682f0a9cef02b7e26eacb77fc421bc2c672abba04d45",
+      "lines": [
+        {
+          "code": "BASE",
+          "label": "Base Salary",
+          "line_type": "EARNING",
+          "amount": "6000.00",
+          "formula_note": "6000.00 * 30/30"
+        },
+        {
+          "code": "HRA",
+          "label": "Housing Allowance",
+          "line_type": "ALLOWANCE",
+          "amount": "1200.00",
+          "formula_note": "PERCENT_OF_BASIC(20.00)"
+        },
+        {
+          "code": "OVERTIME",
+          "label": "Overtime Pay",
+          "line_type": "OVERTIME",
+          "amount": "75.00",
+          "formula_note": "wk=120m@1.50x, rest=0m@2.00x, hol=0m@2.50x"
+        },
+        {
+          "code": "ADJ-adj-0001",
+          "label": "Adjustment: On-call stipend",
+          "line_type": "ADJUSTMENT",
+          "amount": "150.00",
+          "formula_note": "Prior-period adjustment"
+        },
+        {
+          "code": "UNPAID_LEAVE",
+          "label": "Unpaid Leave Deduction",
+          "line_type": "UNPAID_LEAVE",
+          "amount": "200.00",
+          "formula_note": "6000.00 / 30 * 1.00d"
+        },
+        {
+          "code": "HEALTH",
+          "label": "Health Plan",
+          "line_type": "DEDUCTION",
+          "amount": "120.00",
+          "formula_note": "FIXED(120.00)"
+        },
+        {
+          "code": "TAX",
+          "label": "Synthetic Income Tax",
+          "line_type": "TAX",
+          "amount": "545.00",
+          "formula_note": "Progressive slabs on 7225.00"
+        }
+      ]
+    }
+  ]
+}
