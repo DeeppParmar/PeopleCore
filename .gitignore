@@ -9,9 +9,7 @@ secrets/
 .local-pglite/
 .local-storage/
 .local-mail/
-backups/*.enc
-backups/*.sql
-backups/*.tar.gz
+backups/
 __pycache__/
 .pytest_cache/
 *.pyc

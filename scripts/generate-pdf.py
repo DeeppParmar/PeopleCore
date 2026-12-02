@@ -84,18 +84,18 @@ class EvidencePDF(FPDF):
         self.cell(0, 6, safe_latin(title), new_x="LMARGIN", new_y="NEXT")
         self.set_text_color(15, 23, 42)
 
-    def body_para(self, text: str):
-        self.set_font("Helvetica", "", 8.8)
-        self.multi_cell(0, 4.6, safe_latin(text))
-        self.ln(1)
+    def body_para(self, text: str, line_h: float = 4.4):
+        self.set_font("Helvetica", "", 8.6)
+        self.multi_cell(0, line_h, safe_latin(text), align="L")
+        self.ln(0.8)
 
     def log_block(self, title: str, text: str):
         self.sub_title(title)
         self.set_fill_color(248, 250, 252)
         self.set_draw_color(203, 213, 225)
-        self.set_font("Courier", "", 7.1)
-        self.multi_cell(0, 3.7, safe_latin(text), border=1, fill=True)
-        self.ln(2)
+        self.set_font("Courier", "", 7.0)
+        self.multi_cell(0, 3.6, safe_latin(text), border=1, fill=True, align="L")
+        self.ln(1.8)
 
 
 def get_tracked_files() -> list[str]:
@@ -208,13 +208,13 @@ def build_pdf():
         ("A14", "Secure HRMS deployment", "docker-compose.prod.yml + infra/Caddyfile (HTTPS, DB/Redis/MinIO unexposed), AES-256 backup/restore, Prometheus/Grafana", "PASS"),
         ("A15", "Incident simulation & RCA", "scripts/incident-sim.mjs (5/5 RESOLVED), docs/explain-evidence.md (pg_trgm/btree scans), docs/INCIDENT-001.md", "PASS"),
     ]
-    pdf.set_font("Helvetica", "", 7.3)
+    pdf.set_font("Helvetica", "", 7.1)
     with pdf.table(
         col_widths=(12, 42, 122, 14),
         headings_style=hdr_style,
         cell_fill_color=(248, 250, 252),
         cell_fill_mode="ROWS",
-        padding=1.5,
+        padding=1.1,
     ) as table:
         for i, row_data in enumerate(assessments):
             row = table.row()
@@ -235,7 +235,7 @@ def build_pdf():
         "[PASS] Deployment guide (DEPLOY.md), AES-256 backup/restore checksum verify, LIMITATIONS.md, TRADEOFFS.md, MANUAL_STEPS.md",
     ]
     for item in pkg_items:
-        pdf.body_para(item)
+        pdf.body_para(item, line_h=4.0)
 
     # === SECTION 3: TRACKED FILE INVENTORY & GIT LOG ===
     pdf.add_page()
@@ -268,7 +268,7 @@ def build_pdf():
     for gname, flist in groups.items():
         pdf.sub_title(f"{gname} ({len(flist)} files)")
         pdf.set_font("Courier", "", 7.0)
-        pdf.multi_cell(0, 3.6, safe_latin(", ".join(flist)))
+        pdf.multi_cell(0, 3.6, safe_latin(", ".join(flist)), align="L")
         pdf.ln(1)
 
     pdf.log_block("Git Commit History (git log --oneline -n 20)", get_git_log())
@@ -286,15 +286,15 @@ def build_pdf():
             f"\nPython Benchmark: 2000-emp payroll = {b.get('payroll_duration_ms')} ms (net={b.get('payroll_total_net')}), "
             f"120k-row analytics = {b.get('analytics_duration_ms')} ms (headcount={b.get('analytics_headcount')})"
         )
-    pdf.log_block("4.2 Full Test Suite & Benchmark (test.bat)", read_text("evidence/check-test.log", 55, skip_json_http=True) + bench_txt)
+    pdf.log_block("4.2 Full Test Suite & Benchmark (test.bat)", read_text("evidence/check-test.log", 42, skip_json_http=True) + bench_txt)
     pdf.log_block("4.3 Capstone Challenge: Idempotent & Reproducible Payroll (demo.bat)", read_text("evidence/check-capstone.log", 35, skip_json_http=True))
 
     pdf.add_page()
-    explain_excerpt = read_text("docs/explain-evidence.md", 18)
-    pdf.log_block("4.4 Incident Simulation (A15) & Real EXPLAIN Index Evidence (incident.bat)", read_text("evidence/check-incident.log", 20, skip_json_http=True) + "\n\n" + explain_excerpt)
-    pdf.log_block("4.5 Live Browser Accessibility (axe-core) & Post-Logout Role Isolation", read_text("evidence/playwright-e2e.log", 25))
-    pdf.log_block("4.6 Live Service /health, /ready, and Prometheus /metrics Snapshot", read_text("evidence/health-metrics.log", 30))
-    pdf.log_block("4.7 Encrypted AES-256 Backup & Restore Verification (backup.bat + restore.bat)", read_text("evidence/check-backup.log", 15))
+    explain_excerpt = read_text("docs/explain-evidence.md", 16)
+    pdf.log_block("4.4 Incident Simulation (A15) & Real EXPLAIN Index Evidence (incident.bat)", read_text("evidence/check-incident.log", 12, skip_json_http=True) + "\n\n" + explain_excerpt)
+    pdf.log_block("4.5 Live Browser Accessibility (axe-core) & Post-Logout Role Isolation", read_text("evidence/playwright-e2e.log", 20))
+    pdf.log_block("4.6 Live Service /health, /ready, and Prometheus /metrics Snapshot", read_text("evidence/health-metrics.log", 18))
+    pdf.log_block("4.7 Encrypted AES-256 Backup & Restore Verification (backup.bat + restore.bat)", read_text("evidence/check-backup.log", 10))
 
     # === SECTION 5: LIVE APPLICATION UI SCREENSHOTS ===
     pdf.add_page()
