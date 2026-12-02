@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --pc-bg: #F5F6F4;
+  --pc-surface: #FFFFFF;
+  --pc-ink: #15191E;
+  --pc-ink-secondary: #3B434F;
+  --pc-muted: #596270;
+  --pc-line: rgba(21, 25, 30, 0.09);
+  --pc-accent: #27476E;
+  --pc-accent-hover: #1E3A5C;
+  --pc-ok: #14663B;
+  --pc-warn: #8F4B00;
+  --pc-danger: #B42318;
+}
+
+body {
+  background-color: var(--pc-bg);
+  color: var(--pc-ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  line-height: 1.5;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--pc-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+}
