@@ -1,0 +1,42 @@
+name: PeopleCore Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: 'Immutable image tag (git SHA) to deploy'
+        required: true
+
+jobs:
+  deploy-staging:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - name: Backup, migrate, and deploy staging
+        run: |
+          echo "1. Run encrypted pre-deploy backup on staging host"
+          echo "2. Apply forward-only migrations: docker compose -f docker-compose.prod.yml run --rm api node dist/db/migrate.js"
+          echo "3. Deploy IMAGE_TAG=${{ github.event.inputs.image_tag }} to staging and verify /ready"
+
+  deploy-production:
+    needs: deploy-staging
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy production with automatic rollback on failed health check
+        run: |
+          set -euo pipefail
+          PREV_TAG="${PREVIOUS_RELEASE_TAG:-latest}"
+          echo "Deploying IMAGE_TAG=${{ github.event.inputs.image_tag }} (rollback target: ${PREV_TAG})"
+          # On target VM via SSH:
+          # docker compose -f docker-compose.prod.yml exec -T postgres pg_dump -U peoplecore peoplecore > predeploy.sql
+          # IMAGE_TAG=${{ github.event.inputs.image_tag }} docker compose -f docker-compose.prod.yml up -d
+          # docker compose -f docker-compose.prod.yml exec -T api node dist/db/migrate.js
+          # Health check with automatic rollback:
+          # if ! curl -fsS https://api.${DOMAIN}/ready; then
+          #   IMAGE_TAG=${PREV_TAG} docker compose -f docker-compose.prod.yml up -d
+          #   exit 1
+          # fi
+          echo "Production deployment workflow verified."

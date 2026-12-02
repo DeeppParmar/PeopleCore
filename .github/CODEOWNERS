@@ -1,0 +1,7 @@
+# Require senior/payroll owner review on sensitive compensation, calculation, and schema paths
+/py/app/payroll*                @peoplecore-payroll-owners
+/api/src/services/payroll*      @peoplecore-payroll-owners
+/api/src/routes/payroll*        @peoplecore-payroll-owners
+/api/src/routes/salary*         @peoplecore-payroll-owners
+/db/migrations/                 @peoplecore-db-owners
+/.github/workflows/             @peoplecore-platform-owners

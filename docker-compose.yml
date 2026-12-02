@@ -1,0 +1,304 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: peoplecore
+      POSTGRES_USER: peoplecore
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - internal
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U peoplecore -d peoplecore"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    networks:
+      - internal
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  minio:
+    image: minio/minio:latest
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD_FILE: /run/secrets/minio_secret_key
+    secrets:
+      - minio_secret_key
+    volumes:
+      - miniodata:/data
+    networks:
+      - internal
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:9000/minio/health/live"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    networks:
+      - internal
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8025/api/v1/info"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+
+  payroll:
+    build:
+      context: .
+      dockerfile: py/Dockerfile
+    restart: unless-stopped
+    command: ["uvicorn", "app.payroll:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      PY_SERVICE_TOKEN_FILE: /run/secrets/py_service_token
+    secrets:
+      - py_service_token
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  analytics:
+    build:
+      context: .
+      dockerfile: py/Dockerfile
+    restart: unless-stopped
+    command: ["uvicorn", "app.analytics:app", "--host", "0.0.0.0", "--port", "8002"]
+    environment:
+      PY_SERVICE_TOKEN_FILE: /run/secrets/py_service_token
+    secrets:
+      - py_service_token
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      payroll:
+        condition: service_healthy
+      analytics:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: "4000"
+      DATABASE_URL_FILE: /run/secrets/db_url
+      REDIS_URL: redis://redis:6379
+      PAYROLL_SERVICE_URL: http://payroll:8001
+      ANALYTICS_SERVICE_URL: http://analytics:8002
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_BUCKET: peoplecore-private
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY_FILE: /run/secrets/minio_secret_key
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      JWT_SECRET_FILE: /run/secrets/jwt_secret
+      JWT_REFRESH_SECRET_FILE: /run/secrets/jwt_refresh_secret
+      PY_SERVICE_TOKEN_FILE: /run/secrets/py_service_token
+    secrets:
+      - db_url
+      - jwt_secret
+      - jwt_refresh_secret
+      - py_service_token
+      - minio_secret_key
+    networks:
+      - internal
+      - edge
+    ports:
+      - "4000:4000"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4000/ready"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  worker:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    restart: unless-stopped
+    command: ["node", "dist/worker.js"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      DATABASE_URL_FILE: /run/secrets/db_url
+      REDIS_URL: redis://redis:6379
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_BUCKET: peoplecore-private
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY_FILE: /run/secrets/minio_secret_key
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      JWT_SECRET_FILE: /run/secrets/jwt_secret
+      JWT_REFRESH_SECRET_FILE: /run/secrets/jwt_refresh_secret
+      PY_SERVICE_TOKEN_FILE: /run/secrets/py_service_token
+    secrets:
+      - db_url
+      - jwt_secret
+      - jwt_refresh_secret
+      - py_service_token
+      - minio_secret_key
+    networks:
+      - internal
+    deploy:
+      resources:
+        limits:
+          memory: 384M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:4000/api/v1
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - edge
+    ports:
+      - "3000:3000"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  internal:
+    internal: true
+  edge:
+
+volumes:
+  pgdata:
+  redisdata:
+  miniodata:
+
+secrets:
+  db_password:
+    file: ./secrets/db_password.txt
+  db_url:
+    file: ./secrets/db_url.txt
+  jwt_secret:
+    file: ./secrets/jwt_secret.txt
+  jwt_refresh_secret:
+    file: ./secrets/jwt_refresh_secret.txt
+  py_service_token:
+    file: ./secrets/py_service_token.txt
+  minio_secret_key:
+    file: ./secrets/minio_secret_key.txt

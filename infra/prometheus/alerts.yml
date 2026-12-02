@@ -1,0 +1,24 @@
+groups:
+  - name: peoplecore-alerts
+    rules:
+      - alert: ScheduledJobStale
+        expr: (time() - job_last_success_timestamp) > 90000
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Scheduled HRMS job {{ $labels.job_name }} is stale"
+      - alert: HighApi5xxRate
+        expr: sum(rate(http_requests_total{status=~"5.."}[5m])) / clamp_min(sum(rate(http_requests_total[5m])), 1) > 0.05
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "API 5xx error rate exceeded 5%"
+      - alert: ApiReadinessDown
+        expr: up{job="peoplecore-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "PeopleCore API readiness target unreachable"

@@ -1,0 +1,37 @@
+{
+  "id": null,
+  "title": "PeopleCore HRMS Overview",
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "API Request Rate (req/s)",
+      "targets": [{ "expr": "sum(rate(http_requests_total[1m])) by (status)", "refId": "A" }],
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "API p95 Latency (s)",
+      "targets": [{ "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))", "refId": "A" }],
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Dead-Letter Outbox Count",
+      "targets": [{ "expr": "outbox_dead_letter_total", "refId": "A" }],
+      "gridPos": { "h": 6, "w": 12, "x": 0, "y": 8 }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Last Job Success Age (s)",
+      "targets": [{ "expr": "time() - job_last_success_timestamp", "refId": "A" }],
+      "gridPos": { "h": 6, "w": 12, "x": 12, "y": 8 }
+    }
+  ]
+}
